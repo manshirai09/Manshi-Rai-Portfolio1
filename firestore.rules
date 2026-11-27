@@ -1,0 +1,500 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for validating security boundaries
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'raiisahab009@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string 
+        && id.size() <= 128 
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Helper function to validate Project payload integrity
+    function isValidProject(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.category is string && data.category.size() <= 100
+        && data.description is string && data.description.size() <= 2000
+        && data.image is string && data.image.size() <= 1000
+        && (data.get('tags', []) is list)
+        && (data.get('isCustom', false) is bool)
+        && (data.get('projectType', 'personal') is string)
+        && (data.get('bookmarksCount', 0) is int);
+    }
+
+    // Helper function to validate Video payload integrity
+    function isValidVideo(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.url is string && data.url.size() <= 1000
+        && data.duration is string && data.duration.size() <= 20
+        && data.thumbnail is string && data.thumbnail.size() <= 1000
+        && (data.get('isCustom', false) is bool);
+    }
+
+    // Helper function to validate Stat payload integrity
+    function isValidStat(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.label is string && data.label.size() <= 100
+        && data.value is string && data.value.size() <= 50;
+    }
+
+    // Helper function to validate ContactMessage payload integrity (PII Isolation)
+    function isValidContactMessage(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 100
+        && data.email is string && data.email.size() <= 200
+        && data.message is string && data.message.size() <= 4000
+        && data.createdAt is string && data.createdAt.size() <= 100
+        && (data.get('subject', '') is string)
+        && (data.get('budgetRange', '') is string)
+        && (data.get('serviceRequired', '') is string)
+        && (data.get('timeline', '') is string)
+        && (data.get('companyName', '') is string);
+    }
+
+    // Helper function to validate Certificate payload integrity
+    function isValidCertificate(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 200
+        && data.issuer is string && data.issuer.size() <= 200
+        && data.issueDate is string && data.issueDate.size() <= 100
+        && (data.get('expiryDate', '') is string && data.get('expiryDate', '').size() <= 100)
+        && (data.get('credentialId', '') is string && data.get('credentialId', '').size() <= 150)
+        && data.skills is list && data.skills.size() <= 30
+        && data.description is string && data.description.size() <= 2000
+        && data.image is string && data.image.size() <= 1000
+        && (data.get('pdf', '') is string && data.get('pdf', '').size() <= 1000)
+        && (data.get('driveLink', '') is string && data.get('driveLink', '').size() <= 1000)
+        && (data.get('verificationLink', '') is string && data.get('verificationLink', '').size() <= 1000)
+        && data.displayOrder is int
+        && data.featured is bool
+        && data.status is string && (data.status == 'published' || data.status == 'draft');
+    }
+
+    // Helper function to validate Skill payload integrity
+    function isValidSkill(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 100
+        && data.category is string && (
+          data.category == 'development' || data.category == 'design' || data.category == 'tools' || data.category == 'progress' ||
+          data.category == 'frontend' || data.category == 'backend' || data.category == 'database' || data.category == 'cloud'
+        )
+        && (data.get('percentage', 0) is int || data.get('percentage', 0) is float)
+        && (data.get('color', '') is string && data.get('color', '').size() <= 50)
+        && data.displayOrder is int;
+    }
+
+    // Helper function to validate Experience payload
+    function isValidExperience(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.companyName is string && data.companyName.size() <= 200
+        && data.role is string && data.role.size() <= 200
+        && data.duration is string && data.duration.size() <= 100
+        && data.description is string && data.description.size() <= 3000
+        && (data.get('employmentType', '') is string)
+        && (data.get('location', '') is string)
+        && (data.get('skillsUsed', []) is list)
+        && (data.get('companyLogo', '') is string)
+        && data.displayOrder is int;
+    }
+
+    // Helper function to validate Education payload
+    function isValidEducation(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.institute is string && data.institute.size() <= 250
+        && data.degree is string && data.degree.size() <= 200
+        && data.branch is string && data.branch.size() <= 200
+        && data.startYear is string && data.startYear.size() <= 20
+        && data.endYear is string && data.endYear.size() <= 20
+        && (data.get('grade', '') is string)
+        && data.description is string && data.description.size() <= 2000
+        && data.displayOrder is int;
+    }
+
+    // Helper function to validate Testimonial payload
+    function isValidTestimonial(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.clientName is string && data.clientName.size() <= 150
+        && data.review is string && data.review.size() <= 2000
+        && data.rating is int && data.rating >= 1 && data.rating <= 5
+        && (data.get('company', '') is string)
+        && (data.get('position', '') is string)
+        && (data.get('clientPhoto', '') is string)
+        && data.displayOrder is int;
+    }
+
+    // Helper function to validate FAQ payload
+    function isValidFAQ(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.question is string && data.question.size() <= 300
+        && data.answer is string && data.answer.size() <= 2000
+        && data.displayOrder is int;
+    }
+
+    // Helper function to validate ResumeVersion payload
+    function isValidResumeVersion(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.label is string && data.label.size() <= 100
+        && data.url is string && data.url.size() <= 1000
+        && data.active is bool;
+    }
+
+    // Helper function to validate Config payload integrity
+    function isValidConfig(data) {
+      return data.id is string && data.id.size() <= 128;
+    }
+
+    function isValidHireMe(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 100
+        && data.email is string && data.email.size() <= 200
+        && data.projectType is string && data.projectType.size() <= 100
+        && data.budgetRange is string && data.budgetRange.size() <= 100
+        && data.timeline is string && data.timeline.size() <= 100
+        && data.description is string && data.description.size() <= 4000
+        && data.status is string && (data.status == 'new' || data.status == 'in-progress' || data.status == 'completed' || data.status == 'rejected')
+        && data.createdAt is string && data.createdAt.size() <= 100
+        && (data.get('companyName', '') is string)
+        && (data.get('country', '') is string)
+        && (data.get('preferredCommunication', '') is string)
+        && (data.get('attachmentUrl', '') is string);
+    }
+
+    function isValidBooking(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.name is string && data.name.size() <= 100
+        && data.email is string && data.email.size() <= 200
+        && data.date is string && data.date.size() <= 50
+        && data.time is string && data.time.size() <= 50
+        && data.meetingType is string && (data.meetingType == 'meet' || data.meetingType == 'zoom' || data.meetingType == 'phone' || data.meetingType == 'whatsapp')
+        && data.purpose is string && data.purpose.size() <= 500
+        && data.createdAt is string && data.createdAt.size() <= 100
+        && (data.get('company', '') is string)
+        && (data.get('notes', '') is string);
+    }
+
+    function isValidArticle(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 300
+        && data.slug is string && data.slug.size() <= 300
+        && data.coverImage is string && data.coverImage.size() <= 1000
+        && data.category is string && data.category.size() <= 100
+        && data.author is string && data.author.size() <= 100
+        && data.content is string && data.content.size() <= 100000
+        && data.status is string && (data.status == 'draft' || data.status == 'published')
+        && data.featured is bool
+        && data.createdAt is string && data.createdAt.size() <= 100
+        && (data.get('tags', []) is list)
+        && (data.get('readingTime', '') is string)
+        && (data.get('seoTitle', '') is string)
+        && (data.get('metaDescription', '') is string)
+        && (data.get('likes', 0) is int);
+    }
+
+    function isValidLead(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.clientName is string && data.clientName.size() <= 150
+        && data.email is string && data.email.size() <= 200
+        && data.projectType is string && data.projectType.size() <= 150
+        && data.budget is string && data.budget.size() <= 50
+        && data.status is string && (data.status == 'new' || data.status == 'contacted' || data.status == 'proposal-sent' || data.status == 'negotiation' || data.status == 'won' || data.status == 'lost')
+        && data.priority is string && (data.priority == 'low' || data.priority == 'medium' || data.priority == 'high')
+        && data.createdAt is string && data.createdAt.size() <= 100
+        && (data.get('company', '') is string)
+        && (data.get('phone', '') is string)
+        && (data.get('source', '') is string)
+        && (data.get('followUpDate', '') is string)
+        && (data.get('notes', '') is string);
+    }
+
+    function isValidNotification(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.title is string && data.title.size() <= 300
+        && data.description is string && data.description.size() <= 1000
+        && data.type is string && (data.type == 'message' || data.type == 'hire_me' || data.type == 'booking' || data.type == 'lead' || data.type == 'milestone')
+        && data.read is bool
+        && data.createdAt is string && data.createdAt.size() <= 100;
+    }
+
+    function isValidTrafficStats(data) {
+      return data.id is string && data.id.size() <= 128;
+    }
+
+    // Default Deny-All Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 1. Projects Collection
+    match /projects/{projectId} {
+      // Anyone can read Manshi's public portfolio projects
+      allow get, list: if true;
+      
+      // Creating, updating, or deleting requires admin privileges
+      allow create: if isAdmin() 
+        && isValidId(projectId) 
+        && isValidProject(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(projectId) 
+        && isValidProject(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(projectId);
+    }
+
+    // 2. Videos Collection
+    match /videos/{videoId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(videoId) 
+        && isValidVideo(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(videoId) 
+        && isValidVideo(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(videoId);
+    }
+
+    // 3. Stats Collection
+    match /stats/{statId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(statId) 
+        && isValidStat(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(statId) 
+        && isValidStat(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(statId);
+    }
+
+    // 4. Contact Inquiries Collection (Strict PII Isolation)
+    match /contacts/{contactId} {
+      // Direct message creation is open to any visitor filling the form
+      allow create: if isValidId(contactId) 
+        && isValidContactMessage(incoming());
+
+      // Only the verified administrator can read, query, list, modify or archive messages
+      allow get, list: if isAdmin();
+      
+      allow update, delete: if isAdmin() 
+        && isValidId(contactId);
+    }
+
+    // 5. Certificates Collection
+    match /certificates/{certificateId} {
+      // Anyone can read published certificates, drafts are only readable by admins
+      allow get: if (resource == null || resource.data.status == 'published') || isAdmin();
+      allow list: if (resource == null || resource.data.status == 'published') || isAdmin();
+      
+      allow create: if isAdmin() 
+        && isValidId(certificateId) 
+        && isValidCertificate(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(certificateId) 
+        && isValidCertificate(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(certificateId);
+    }
+
+    // 6. Skills Collection
+    match /skills/{skillId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(skillId) 
+        && isValidSkill(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(skillId) 
+        && isValidSkill(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(skillId);
+    }
+
+    // 7. Experiences Collection
+    match /experiences/{experienceId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(experienceId) 
+        && isValidExperience(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(experienceId) 
+        && isValidExperience(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(experienceId);
+    }
+
+    // 8. Education Collection
+    match /education/{educationId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(educationId) 
+        && isValidEducation(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(educationId) 
+        && isValidEducation(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(educationId);
+    }
+
+    // 9. Testimonials Collection
+    match /testimonials/{testimonialId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(testimonialId) 
+        && isValidTestimonial(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(testimonialId) 
+        && isValidTestimonial(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(testimonialId);
+    }
+
+    // 10. FAQs Collection
+    match /faqs/{faqId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(faqId) 
+        && isValidFAQ(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(faqId) 
+        && isValidFAQ(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(faqId);
+    }
+
+    // 11. Resumes Collection
+    match /resumes/{resumeId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(resumeId) 
+        && isValidResumeVersion(incoming());
+        
+      allow update: if isAdmin() 
+        && isValidId(resumeId) 
+        && isValidResumeVersion(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(resumeId);
+    }
+
+    // 12. Configs Collection
+    match /configs/{configId} {
+      allow get, list: if true;
+      
+      allow create: if isAdmin() 
+        && isValidId(configId) 
+        && isValidConfig(incoming());
+        
+      allow update: if (isAdmin() || (configId == 'views' && incoming().diff(existing()).affectedKeys().hasOnly(['count']) && incoming().count is int))
+        && isValidId(configId);
+        
+      allow delete: if isAdmin() 
+        && isValidId(configId);
+    }
+
+    // 13. Hire Me Requests Collection
+    match /hireMe/{requestId} {
+      allow create: if isValidId(requestId) 
+        && isValidHireMe(incoming());
+        
+      allow get, list: if isAdmin();
+      
+      allow update: if isAdmin() 
+        && isValidId(requestId) 
+        && isValidHireMe(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(requestId);
+    }
+
+    // 14. Bookings Collection
+    match /bookings/{bookingId} {
+      allow create: if isValidId(bookingId) 
+        && isValidBooking(incoming());
+        
+      allow get, list: if isAdmin();
+      
+      allow update: if isAdmin() 
+        && isValidId(bookingId) 
+        && isValidBooking(incoming());
+        
+      allow delete: if isAdmin() 
+        && isValidId(bookingId);
+    }
+
+    // 15. Articles Collection
+    match /articles/{articleId} {
+      allow get, list: if (resource == null || resource.data.status == 'published') || isAdmin();
+      
+      allow create: if isAdmin() 
+        && isValidId(articleId) 
+        && isValidArticle(incoming());
+        
+      allow update: if (isAdmin() || (incoming().diff(existing()).affectedKeys().hasOnly(['likes']) && incoming().likes is int))
+        && isValidId(articleId);
+        
+      allow delete: if isAdmin() 
+        && isValidId(articleId);
+    }
+
+    // 16. Leads Collection
+    match /leads/{leadId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
+    // 17. In-App Notifications Collection
+    match /notifications/{notificationId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
+    // 18. Traffic Stats Collection
+    match /traffic_stats/{statsId} {
+      allow get, list: if true;
+      allow create, update: if isValidId(statsId);
+      allow delete: if isAdmin();
+    }
+  }
+}

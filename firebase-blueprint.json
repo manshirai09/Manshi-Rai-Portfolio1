@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A showcase project in Manshi's digital portfolio",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "tags": { "type": "array" },
+        "isCustom": { "type": "boolean" }
+      },
+      "required": ["id", "title", "category", "description", "image", "tags"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "A motion and video showcase asset",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "duration": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "isCustom": { "type": "boolean" }
+      },
+      "required": ["id", "title", "url", "duration", "thumbnail"]
+    },
+    "Stat": {
+      "title": "Stat",
+      "description": "Interactive metrics shown in the statistics section",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "value": { "type": "string" }
+      },
+      "required": ["id", "label", "value"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Inbound client contact form message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "createdAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "A dynamic professional license or certification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "issuer": { "type": "string" },
+        "issueDate": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "credentialId": { "type": "string" },
+        "skills": { "type": "array" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "pdf": { "type": "string" },
+        "driveLink": { "type": "string" },
+        "verificationLink": { "type": "string" },
+        "displayOrder": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] }
+      },
+      "required": ["id", "title", "issuer", "issueDate", "skills", "description", "image", "displayOrder", "featured", "status"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "A dynamic technical skill, design competency, or progress value",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["development", "design", "tools", "progress", "frontend", "backend", "database", "cloud"] },
+        "percentage": { "type": "number" },
+        "color": { "type": "string" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["id", "name", "category", "displayOrder"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Professional experience timeline entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "companyName": { "type": "string" },
+        "role": { "type": "string" },
+        "employmentType": { "type": "string" },
+        "duration": { "type": "string" },
+        "location": { "type": "string" },
+        "description": { "type": "string" },
+        "skillsUsed": { "type": "array" },
+        "companyLogo": { "type": "string" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["id", "companyName", "role", "duration", "description"]
+    },
+    "Education": {
+      "title": "Education",
+      "description": "Educational timeline entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "institute": { "type": "string" },
+        "degree": { "type": "string" },
+        "branch": { "type": "string" },
+        "startYear": { "type": "string" },
+        "endYear": { "type": "string" },
+        "grade": { "type": "string" },
+        "description": { "type": "string" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["id", "institute", "degree", "branch", "startYear", "endYear"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Client recommendation review",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "company": { "type": "string" },
+        "position": { "type": "string" },
+        "review": { "type": "string" },
+        "clientPhoto": { "type": "string" },
+        "rating": { "type": "number" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["id", "clientName", "review", "rating"]
+    },
+    "FAQ": {
+      "title": "FAQ",
+      "description": "Frequently Asked Questions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" },
+        "displayOrder": { "type": "number" }
+      },
+      "required": ["id", "question", "answer"]
+    },
+    "HireMeRequest": {
+      "title": "HireMeRequest",
+      "description": "Form submission to hire the freelancer",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "companyName": { "type": "string" },
+        "country": { "type": "string" },
+        "projectType": { "type": "string" },
+        "budgetRange": { "type": "string" },
+        "timeline": { "type": "string" },
+        "preferredCommunication": { "type": "string" },
+        "description": { "type": "string" },
+        "attachmentUrl": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "in-progress", "completed", "rejected"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "projectType", "budgetRange", "timeline", "description", "status", "createdAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Appointment/Meeting booking record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "company": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "meetingType": { "type": "string", "enum": ["meet", "zoom", "phone", "whatsapp"] },
+        "purpose": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "date", "time", "meetingType", "purpose", "createdAt"]
+    },
+    "BlogArticle": {
+      "title": "BlogArticle",
+      "description": "Blog post article managed via CMS",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array" },
+        "author": { "type": "string" },
+        "content": { "type": "string" },
+        "readingTime": { "type": "string" },
+        "seoTitle": { "type": "string" },
+        "metaDescription": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "likes": { "type": "number" }
+      },
+      "required": ["id", "title", "slug", "coverImage", "category", "author", "content", "status", "featured", "createdAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "CRM Lead record for freelance client pipeline tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientName": { "type": "string" },
+        "company": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "projectType": { "type": "string" },
+        "budget": { "type": "string" },
+        "source": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "contacted", "proposal-sent", "negotiation", "won", "lost"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "followUpDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "clientName", "email", "projectType", "budget", "status", "priority", "createdAt"]
+    },
+    "InAppNotification": {
+      "title": "InAppNotification",
+      "description": "In-app diagnostic and milestone tracking notification inside the CRM",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["message", "hire_me", "booking", "lead", "milestone"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "type", "read", "createdAt"]
+    },
+    "TrafficStats": {
+      "title": "TrafficStats",
+      "description": "Traffic and behavior log stats",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "totalVisitors": { "type": "number" },
+        "uniqueVisitors": { "type": "number" },
+        "pageViews": { "type": "number" },
+        "projectViews": { "type": "object" },
+        "certificateViews": { "type": "object" },
+        "resumeDownloads": { "type": "number" },
+        "contactSubmissions": { "type": "number" },
+        "hireMeRequests": { "type": "number" },
+        "appointmentRequests": { "type": "number" },
+        "bookmarkedProjects": { "type": "object" },
+        "visitorCountries": { "type": "object" },
+        "visitorDevices": { "type": "object" },
+        "trafficSources": { "type": "object" }
+      },
+      "required": ["id"]
+    },
+    "ResumeVersion": {
+      "title": "ResumeVersion",
+      "description": "Multiple resume files with active tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "url": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "label", "url", "active"]
+    },
+    "Config": {
+      "title": "Config",
+      "description": "Singleton configuration documents (about, resume, settings, profile)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" }
+      },
+      "required": ["id"]
+    }
+  },
+  "firestore": {
+    "projects/{projectId}": {
+      "schema": "Project",
+      "description": "Collections of portfolio studio projects"
+    },
+    "videos/{videoId}": {
+      "schema": "Video",
+      "description": "Collections of videos and motion graphics assets"
+    },
+    "stats/{statId}": {
+      "schema": "Stat",
+      "description": "Collections of metric statistics displayed"
+    },
+    "contacts/{contactId}": {
+      "schema": "ContactMessage",
+      "description": "Inbound visual design project inquiries"
+    },
+    "certificates/{certificateId}": {
+      "schema": "Certificate",
+      "description": "Collections of verified certificates and licenses"
+    },
+    "skills/{skillId}": {
+      "schema": "Skill",
+      "description": "Dynamic competencies and percentage progress skills collections"
+    },
+    "experiences/{experienceId}": {
+      "schema": "Experience",
+      "description": "Professional experience timeline collection"
+    },
+    "education/{educationId}": {
+      "schema": "Education",
+      "description": "Academic educational background collection"
+    },
+    "testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Dynamic client testimonials collection"
+    },
+    "faqs/{faqId}": {
+      "schema": "FAQ",
+      "description": "Frequently Asked Questions collection"
+    },
+    "resumes/{resumeId}": {
+      "schema": "ResumeVersion",
+      "description": "Multiple resumes for different career tracks collection"
+    },
+    "configs/{configId}": {
+      "schema": "Config",
+      "description": "Configurations like settings, about details, resume files, and profile details"
+    },
+    "hireMe/{requestId}": {
+      "schema": "HireMeRequest",
+      "description": "Hire me requests submitted by clients"
+    },
+    "bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Meeting appointment bookings submitted by clients"
+    },
+    "articles/{articleId}": {
+      "schema": "BlogArticle",
+      "description": "Blog articles published or drafted"
+    },
+    "leads/{leadId}": {
+      "schema": "Lead",
+      "description": "Freelance client project leads inside the CRM"
+    },
+    "notifications/{notificationId}": {
+      "schema": "InAppNotification",
+      "description": "In-app notifications inside the CMS"
+    },
+    "traffic_stats/{statsId}": {
+      "schema": "TrafficStats",
+      "description": "Aggregated visitor and behavior counts"
+    }
+  }
+}

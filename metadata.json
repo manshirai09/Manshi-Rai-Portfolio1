@@ -1,0 +1,6 @@
+{
+  "name": "Manshi Rai Portfolio",
+  "description": "Modern, premium, highly aesthetic personal portfolio website for graphic designer Manshi Rai, powered by a full-stack Express backend database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

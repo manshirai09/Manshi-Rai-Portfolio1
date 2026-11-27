@@ -1,0 +1,106 @@
+{
+  "projects": [
+    {
+      "id": "dev-mern-1",
+      "title": "DevFlow - Developer Q&A Platform",
+      "category": "Development Work",
+      "description": "A high-fidelity developer community platform featuring rich Markdown rendering, personalized dashboard feeds, custom tag recommendations, and secured voting systems built with the MERN Stack (MongoDB, Express, React, Node.js).",
+      "image": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80",
+      "tags": ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+      "isCustom": false,
+      "url": "https://devflow.manshirai.com",
+      "github": "https://github.com/manshirai/devflow"
+    },
+    {
+      "id": "dev-mern-2",
+      "title": "Zenith - Aesthetic CMS Engine",
+      "category": "Development Work",
+      "description": "Minimalist headless content builder with dynamic schema creators, JWT-secured panel administration, instant REST endpoints, and nested drag-and-drop structural elements.",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+      "tags": ["React.js", "MongoDB", "Express.js", "JWT Auth", "REST APIs"],
+      "isCustom": false,
+      "url": "https://zenith.manshirai.com",
+      "github": "https://github.com/manshirai/zenith-cms"
+    },
+    {
+      "id": "dev-mern-3",
+      "title": "AuraShop - Calm Commerce Client",
+      "category": "Development Work",
+      "description": "An immersive e-commerce portal utilizing client-side Redux store state synchronization, micro-interaction transitions, Node.js inventory validation, and Stripe checkout integration.",
+      "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80",
+      "tags": ["React.js", "Redux", "Node.js", "Stripe API", "Responsive UI"],
+      "isCustom": false,
+      "url": "https://aurashop.manshirai.com",
+      "github": "https://github.com/manshirai/aurashop"
+    },
+    {
+      "id": "design-1",
+      "title": "Metanoia - Brand Visual Identity",
+      "category": "Design Work",
+      "description": "A comprehensive redesign of the brand identity and visual systems for Metanoia Art Studio. Crafted custom geometric logos, typography guidelines, and a cohesive design handbook focusing on Swiss minimalist layouts.",
+      "image": "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80",
+      "tags": ["Branding", "Figma", "Visual System", "UI/UX"],
+      "isCustom": false,
+      "url": "https://www.figma.com/community/file/metanoia-studio-case"
+    },
+    {
+      "id": "design-2",
+      "title": "Bloom App - Interactive UI/UX Design",
+      "category": "Design Work",
+      "description": "High-fidelity mockups and interactive mobile design systems for the Bloom application. Features glassmorphism panels, pastel sliders, and fluid gesture layouts optimized for responsive views.",
+      "image": "https://images.unsplash.com/photo-1541462608141-27b2c7452167?auto=format&fit=crop&w=800&q=80",
+      "tags": ["UI/UX Design", "Figma", "Interactive Layout", "Mobile App"],
+      "isCustom": false,
+      "url": "https://www.figma.com/community/file/bloom-ai-design-system"
+    }
+  ],
+  "videos": [
+    {
+      "id": "vid-1",
+      "title": "MERN Stack Application & Auth Demonstration",
+      "url": "https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-31742-large.mp4",
+      "duration": "0:45",
+      "thumbnail": "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=500&q=80",
+      "isCustom": false
+    },
+    {
+      "id": "vid-2",
+      "title": "Real-time Admin Dashboard Console Walkthrough",
+      "url": "https://assets.mixkit.co/videos/preview/mixkit-spiral-blue-and-pink-lines-shining-31804-large.mp4",
+      "duration": "1:15",
+      "thumbnail": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=500&q=80",
+      "isCustom": false
+    },
+    {
+      "id": "vid-3",
+      "title": "Secure REST API & JWT Architecture Review",
+      "url": "https://assets.mixkit.co/videos/preview/mixkit-slow-motion-of-vibrant-metallic-fluid-32742-large.mp4",
+      "duration": "0:30",
+      "thumbnail": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=500&q=80",
+      "isCustom": false
+    }
+  ],
+  "stats": [
+    {
+      "id": "stat-1",
+      "label": "Projects Completed",
+      "value": "15+"
+    },
+    {
+      "id": "stat-2",
+      "label": "GitHub Repositories",
+      "value": "25+"
+    },
+    {
+      "id": "stat-3",
+      "label": "Technologies Used",
+      "value": "12+"
+    },
+    {
+      "id": "stat-4",
+      "label": "Freelance Projects",
+      "value": "10+"
+    }
+  ],
+  "contacts": []
+}
